@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .main-image {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+
+        #success-message {
+            display: none;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="card">
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnlxZHVid3o5anNzNHJwMDR1YXg3NmsyN3BnbzdrMGE4eXdzNTR5dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/t4lW2qMo119cHlfnNY/giphy.gif" id="valentineImage" class="main-image" alt="Funny GIF">
+        
+        <h1 id="question">Will u be my valentine? 🥺</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYesClick()">YES</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NO</button>
+        </div>
+    </div>
+
+    <div class="container" id="success-message">
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWJqN2VrZDQ2anlwMjZodGNsM2czbjQ5anExZHVtcnAwNWNmaGZjdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Fu3OjBQiCs3s0ZuLY3/giphy.gif" class="main-image">
+        <h1>HEHE GOTCHA! ❤️</h1>
+        <p>Verifică-ți emailul! Ți-am trimis un cadou! 😘</p>
+    </div>
+
+    <script>
+        const PUBLIC_KEY = "EvWMDMFwdQHN8Ugc5";
+        const SERVICE_ID = "service_dbbeojs";      
+        const TEMPLATE_ID = "template_xgq80ry";  
+        
+        const EMAIL_DESTINATAR = "alin2004andres@gmail.com"; 
+        (function(){
+            emailjs.init(PUBLIC_KEY);
+        })();
+
+        let hoverCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const image = document.getElementById('valentineImage');
+        const question = document.getElementById('question');
+
+        const stopImageSrc = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZWVqaWtnaG1zZzdncjV6NTUzcnJ5cXdscmdka3M5b3BlM2FiYzE2diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OHRF8LZis06OiPDJby/giphy.gif"; 
+
+        function moveButton() {
+            hoverCount++;
+            if (hoverCount === 4) {
+                image.src = stopImageSrc;
+                question.innerText = "Stop it! Just say YES! 😠";
+                noBtn.style.display = "none";
+                return;
+            }
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function handleYesClick() {
+            document.getElementById('card').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+
+            var templateParams = {
+                to_email: EMAIL_DESTINATAR,
+                message: "A zis DA!"
+            };
+
+            emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                   console.log('SUCCESS!', response.status, response.text);
+                }, function(error) {
+                   console.log('FAILED...', error);
+                   alert("Nu s-a putut trimite mailul, dar Răspunsul rămâne DA! ❤️");
+                });
+        }
+    </script>
+</body>
+</html>
